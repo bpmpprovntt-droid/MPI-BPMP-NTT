@@ -1,0 +1,386 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Pecahan Senilai Kelas IV</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Baloo+2:wght@600;800&family=Nunito:wght@400;700;800&display=swap" rel="stylesheet">
+<style>
+/* VOICE: hangat, ramah anak, jelas seperti buku kerja bergambar
+   IDEA: kue lapis — pecahan dipotong, diwarnai, dibandingkan
+   PICTURE: lempeng kue lapis berlapis yang bisa dipotong dan diwarnai
+   COLOUR+TYPE: pink kue lapis, hijau pandan, kuning aksen; Baloo 2 + Nunito
+   LAYOUT: satu kolom, langkah 1–6 dengan navigasi atas dan bawah */
+:root{color-scheme:light dark;--bg:light-dark(#fffaf3,#1b1719);--card:light-dark(#ffffff,#262024);--ink:light-dark(#2b1d24,#f6eef1);--mute:light-dark(#6f5d66,#bba9b2);--pink:#d6336c;--pinkS:light-dark(#fde3ec,#4a2232);--green:#2f9e6b;--greenS:light-dark(#dcf3e7,#1d3a2c);--yel:#ffc23d;--line:light-dark(#ecdde3,#3d3238);--red:#d64545}
+:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+body{margin:0;background:var(--bg);color:var(--ink);font:17px/1.55 Nunito,system-ui,sans-serif;overflow-x:clip}
+h1,h2,h3{font-family:"Baloo 2",Nunito,sans-serif;line-height:1.1;margin:0 0 .4em;text-wrap:balance}
+.wrap{max-width:980px;margin:0 auto;padding:0 max(4vw,14px)}
+button{font:inherit;font-weight:800;cursor:pointer;border:0;border-radius:12px;min-height:44px;padding:8px 18px}
+button:focus-visible,input:focus-visible,textarea:focus-visible{outline:3px solid var(--yel);outline-offset:2px}
+.btn{background:var(--pink);color:#fff}.btn2{background:var(--card);color:var(--ink);border:2px solid var(--line)}.btnG{background:var(--green);color:#fff}
+input,textarea{font:inherit;font-size:18px;border:2px solid var(--line);border-radius:10px;background:var(--card);color:var(--ink);padding:8px}
+.frac{display:inline-flex;flex-direction:column;align-items:center;vertical-align:middle;font-weight:800;line-height:1;margin:0 3px}.frac .n{border-bottom:3px solid currentColor;padding:0 4px 3px}.frac .d{padding:3px 4px 0}
+.card{background:var(--card);border:2px solid var(--line);border-radius:20px;padding:clamp(16px,3vw,28px);margin-bottom:18px}
+.fb{margin-top:12px;padding:12px 14px;border-radius:12px;font-weight:700;display:none}.fb.ok{display:block;background:var(--greenS);color:var(--ink);border-left:6px solid var(--green)}.fb.no{display:block;background:var(--pinkS);border-left:6px solid var(--red)}
+@media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}}
+</style>
+</head>
+<body>
+
+<style>
+.top{background:var(--pink);color:#fff;padding:22px 0 0}
+.top h1{font-size:clamp(32px,6vw,50px);margin:0}
+.top p{margin:4px 0 0;opacity:.95}
+.meta{display:flex;flex-wrap:wrap;gap:8px;margin:12px 0 0}
+.meta span{background:rgba(255,255,255,.18);border-radius:99px;padding:3px 12px;font-size:14px;font-weight:700}
+.hero-cake{height:46px;margin-top:20px;background:repeating-linear-gradient(180deg,#f7a1c0 0 9px,#fff3e3 9px 15px,#5cc48f 15px 24px,#fff3e3 24px 30px);border-radius:14px 14px 0 0}
+.steps{position:sticky;top:0;z-index:5;background:var(--bg);border-bottom:2px solid var(--line)}
+.steps .wrap{display:flex;gap:6px;overflow-x:auto;padding-top:10px;padding-bottom:10px}
+.steps button{flex:none;background:transparent;color:var(--mute);border:2px solid var(--line);font-size:15px;padding:6px 14px}
+.steps button.on{background:var(--ink);color:var(--bg);border-color:var(--ink)}
+.steps button.done{border-color:var(--green);color:var(--green)}
+.prog{height:6px;background:var(--line)}.prog i{display:block;height:100%;background:var(--green);width:0;transition:width .4s}
+</style>
+<header class="top">
+ <div class="wrap">
+  <h1>Pecahan Senilai</h1>
+  <p>Media pembelajaran interaktif Matematika SD Kelas IV · Fase B</p>
+  <p style="max-width:760px;margin-top:10px"><b>Tujuan Pembelajaran:</b> Murid dapat mengenal dan menerapkan pecahan senilai menggunakan model pecahan serta perkalian/pembagian pembilang dan penyebut dengan bilangan yang sama.</p>
+  <div class="meta"><span>2 JP × 35 menit</span><span>Elemen Bilangan</span></div>
+  <div class="hero-cake" aria-hidden="true"></div>
+ </div>
+</header>
+<nav class="steps" aria-label="Langkah pembelajaran"><div class="wrap" id="nav"></div><div class="prog"><i id="prog"></i></div></nav>
+
+<main class="wrap" style="padding-top:22px">
+
+<style>
+.guru summary{cursor:pointer;font-weight:800}
+.guru ol,.guru ul{padding-left:20px;margin:.4em 0}
+.cakes{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,260px),1fr));gap:18px;margin:16px 0}
+.who{font-weight:800;margin-bottom:6px}
+.cake{display:flex;height:84px;border-radius:12px;overflow:hidden;border:3px solid #8a4a62;background:#8a4a62;gap:3px}
+.cake i{flex:1;background:repeating-linear-gradient(180deg,#f7a1c0 0 10px,#fff3e3 10px 16px,#5cc48f 16px 26px,#fff3e3 26px 32px);opacity:.22;transition:opacity .25s,transform .25s}
+.cake i.on{opacity:1}
+.choice{display:flex;flex-wrap:wrap;gap:10px}
+.choice button.sel{outline:3px solid var(--pink)}
+</style>
+<details class="card guru">
+ <summary>Info untuk Guru</summary>
+ <p><b>Tujuan Pembelajaran:</b> Murid dapat mengenal dan menerapkan pecahan senilai menggunakan model pecahan dan perkalian/pembagian pembilang dan penyebut dengan bilangan yang sama dalam menyelesaikan masalah.</p>
+ <p><b>Tujuan pertemuan ini:</b> Murid menemukan pecahan senilai dengan model kue/pita pecahan, menyimpulkan aturannya, dan memakainya untuk melengkapi kalimat pecahan serta menyelesaikan soal cerita.</p>
+ <ol>
+  <li>Ayo Mulai (10 menit): pemantik kue lapis, murid menebak dulu.</li>
+  <li>Jelajahi (15 menit): memotong dan mewarnai pita pecahan sampai sama panjang dengan target.</li>
+  <li>Temukan Pola (10 menit): perkalian/pembagian pembilang dan penyebut dengan bilangan yang sama.</li>
+  <li>Ayo Berlatih (20 menit): Level 1 mengenali gambar (multistruktural), Level 2 melengkapi angka, Level 3 soal cerita dan analisis kesalahan (relasional).</li>
+  <li>Tantangan (5 menit) dan Refleksi (10 menit).</li>
+ </ol>
+ <p><b>Miskonsepsi yang perlu diwaspadai:</b> menganggap <span class="frac"><span class="n">2</span><span class="d">4</span></span> lebih besar dari <span class="frac"><span class="n">1</span><span class="d">2</span></span> karena angkanya lebih besar; menambahkan bilangan yang sama ke pembilang dan penyebut.</p>
+</details>
+
+<section class="panel card" data-t="Ayo Mulai">
+ <h2>Kue lapis siapa yang lebih banyak?</h2>
+ <p>Ibu membuat dua kue lapis yang ukurannya sama persis. Kue pertama dipotong menjadi <b>2</b> bagian sama besar, lalu <b>Maria</b> mengambil <b>1</b> potong. Kue kedua dipotong menjadi <b>4</b> bagian sama besar, lalu <b>Dodi</b> mengambil <b>2</b> potong.</p>
+ <div class="cakes">
+  <div><div class="who">Kue Maria: <span class="frac"><span class="n">1</span><span class="d">2</span></span></div><div class="cake" id="cakeA"></div></div>
+  <div><div class="who">Kue Dodi: <span class="frac"><span class="n">2</span><span class="d">4</span></span></div><div class="cake" id="cakeB"></div></div>
+ </div>
+ <p><b>Tebak dulu:</b> siapa yang mendapat kue lebih banyak?</p>
+ <div class="choice" id="tebak"><button class="btn2" data-v="0">Maria</button><button class="btn2" data-v="1">Dodi</button><button class="btn2" data-v="2">Sama banyak</button></div>
+ <div class="fb" id="fbTebak"></div>
+</section>
+
+<style>
+.tgts{display:flex;flex-wrap:wrap;gap:8px;margin:8px 0 16px}
+.tgts button{background:var(--card);border:2px solid var(--line);color:var(--ink);font-size:20px;padding:6px 14px}
+.tgts button.on{border-color:var(--pink);background:var(--pinkS)}
+.lbl{font-weight:800;font-size:15px;color:var(--mute);margin:10px 0 4px}
+.strip{display:flex;height:64px;border:3px solid var(--ink);border-radius:10px;overflow:hidden}
+.strip i{flex:1;border-right:2px solid var(--ink);background:var(--card);transition:background .2s}
+.strip i:last-child{border-right:0}
+.strip i.on{background:var(--pink)}
+.strip.t i.on{background:var(--green)}
+.strip.click i{cursor:pointer}
+.ctrl{display:flex;flex-wrap:wrap;align-items:center;gap:10px;margin:14px 0}
+.ctrl .num{font-size:26px;font-weight:800;min-width:42px;text-align:center}
+.found{display:flex;flex-wrap:wrap;gap:10px;margin-top:8px;min-height:56px;align-items:center}
+.found .pill{background:var(--greenS);border:2px solid var(--green);border-radius:12px;padding:6px 12px;font-size:20px}
+.empty{color:var(--mute);font-size:15px}
+.materi{background:var(--bg);border:2px solid var(--line);border-radius:16px;padding:clamp(14px,2.5vw,22px);margin:6px 0 22px}
+.materi h3{font-size:22px;color:var(--pink)}
+.mgrid{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,300px),1fr));gap:18px;align-items:start}
+.anat{display:flex;align-items:center;gap:14px;font-size:30px;margin:10px 0}
+.anat ul{font-size:16px;margin:0;padding-left:18px}
+.wall{display:grid;grid-template-columns:auto minmax(0,1fr);gap:8px 12px;align-items:center;margin:10px 0}
+.wall .strip{height:38px}
+.note{border-left:5px solid var(--yel);padding:6px 12px;margin:12px 0 0;background:var(--card);border-radius:0 10px 10px 0}
+.try{margin-top:4px;padding-top:16px;border-top:2px dashed var(--line)}
+</style>
+<section class="panel card" data-t="Jelajahi">
+ <h2>Mengenal pecahan senilai</h2>
+ <div class="materi">
+  <div class="mgrid">
+   <div>
+    <h3>Ingat kembali: apa itu pecahan?</h3>
+    <p>Pecahan menyatakan <b>bagian dari satu keseluruhan</b> yang dibagi menjadi beberapa bagian <b>sama besar</b>.</p>
+    <div class="strip t"><i class="on"></i><i class="on"></i><i class="on"></i><i class=""></i></div>
+    <div class="anat"><span class="frac"><span class="n">3</span><span class="d">4</span></span><ul><li><b>Pembilang (3)</b>: banyak bagian yang diambil atau diwarnai.</li><li><b>Penyebut (4)</b>: banyak seluruh bagian yang sama besar.</li></ul></div>
+    <p>Pita di atas dibagi menjadi 4 bagian sama besar dan 3 bagian diwarnai, jadi yang diwarnai adalah <span class="frac"><span class="n">3</span><span class="d">4</span></span> bagian (dibaca "tiga per empat").</p>
+   </div>
+   <div>
+    <h3>Apa itu pecahan senilai?</h3>
+    <p>Pecahan senilai adalah pecahan yang <b>angkanya berbeda</b>, tetapi <b>nilainya sama</b>. Pada pita yang sama panjang, bagian yang diwarnai juga sama panjang.</p>
+    <div class="wall"><span class="frac"><span class="n">1</span><span class="d">2</span></span><div class="strip t"><i class="on"></i><i class=""></i></div><span class="frac"><span class="n">2</span><span class="d">4</span></span><div class="strip t"><i class="on"></i><i class="on"></i><i class=""></i><i class=""></i></div><span class="frac"><span class="n">4</span><span class="d">8</span></span><div class="strip t"><i class="on"></i><i class="on"></i><i class="on"></i><i class="on"></i><i class=""></i><i class=""></i><i class=""></i><i class=""></i></div></div>
+    <p>Ketiga pita sama-sama berwarna setengahnya. Jadi <span class="frac"><span class="n">1</span><span class="d">2</span></span> = <span class="frac"><span class="n">2</span><span class="d">4</span></span> = <span class="frac"><span class="n">4</span><span class="d">8</span></span>.</p>
+   </div>
+  </div>
+  <p class="note"><b>Perhatikan:</b> pecahan hanya bisa dibandingkan jika <b>keseluruhannya sama besar</b>. Separuh kue kecil tidak sama dengan separuh kue besar.</p>
+ </div>
+ <div class="try">
+ <h3>Ayo mencoba: potong dan warnai pita pecahan</h3>
+ <p>Pilih pecahan target. Atur banyak potongan pada pita merah muda, lalu ketuk potongan untuk mewarnainya sampai <b>sama panjang</b> dengan bagian hijau. Tekan <b>Cek</b>.</p>
+ <div class="tgts" id="tgts"></div>
+ <div class="lbl">Target</div>
+ <div class="strip t" id="tStrip"></div>
+ <div class="lbl">Pita kamu: <span id="myFrac"></span></div>
+ <div class="strip click" id="mStrip" role="group" aria-label="Pita pecahan, ketuk untuk mewarnai"></div>
+ <div class="ctrl">
+  <span>Banyak potongan</span>
+  <button class="btn2" id="minus" aria-label="Kurangi potongan">−</button><span class="num" id="parts">4</span><button class="btn2" id="plus" aria-label="Tambah potongan">+</button>
+  <button class="btn" id="cek">Cek</button><button class="btn2" id="hapus">Hapus warna</button>
+ </div>
+ <div class="fb" id="fbJel"></div>
+ <div class="lbl">Pecahan senilai yang sudah kamu temukan</div>
+ <div class="found" id="found"></div>
+ </div>
+</section>
+
+<style>
+.eq{display:flex;flex-wrap:wrap;align-items:center;justify-content:center;gap:10px;font-size:clamp(30px,6vw,46px);margin:14px 0}
+.eq .op{font-size:.55em;color:var(--mute);font-weight:800}
+.eq .k{color:var(--pink)}
+.split{display:flex;height:64px;border:3px solid var(--ink);border-radius:10px;overflow:hidden}
+.split i{flex:1;border-right:1px dashed var(--mute);background:var(--card)}
+.split i.on{background:var(--green)}
+.split i.edge{border-right:3px solid var(--ink)}
+.split i:last-child{border-right:0}
+input[type=range]{width:min(100%,320px);accent-color:var(--pink)}
+.rule{margin-top:20px;padding-top:16px;border-top:2px dashed var(--line)}
+</style>
+<section class="panel card" data-t="Temukan Pola">
+ <h2>Apa rahasia pecahan senilai?</h2>
+ <p>Pilih pecahan, lalu geser penggeser. Setiap potongan dibagi lagi menjadi beberapa bagian kecil. Perhatikan apa yang terjadi pada pembilang dan penyebut.</p>
+ <div class="tgts" id="pBase"></div>
+ <div class="ctrl"><label for="kR">Setiap potongan dibagi menjadi <b id="kV">2</b> bagian</label><input type="range" id="kR" min="1" max="6" value="2"></div>
+ <div class="split" id="pSplit"></div>
+ <div class="eq" id="pEq"></div>
+ <div class="rule">
+  <h3>Kesimpulan</h3>
+  <p>Untuk mendapat pecahan senilai, pembilang dan penyebut dikali atau dibagi dengan bilangan yang …</p>
+  <div class="choice" id="ruleQ"><button class="btn2" data-v="0">berbeda</button><button class="btn2" data-v="1">sama</button><button class="btn2" data-v="2">selalu 2</button></div>
+  <div class="fb" id="fbRule"></div>
+  <p style="margin-top:18px">Coba sederhanakan: <span class="frac"><span class="n">6</span><span class="d">8</span></span> = <span class="frac"><span class="n">6 : 2</span><span class="d">8 : 2</span></span> = <span class="frac"><span class="n"><input id="sN" inputmode="numeric" size="2" aria-label="pembilang"></span><span class="d"><input id="sD" inputmode="numeric" size="2" aria-label="penyebut"></span></span> <button class="btnG" id="sCek">Cek</button></p>
+  <div class="fb" id="fbS"></div>
+ </div>
+</section>
+
+<style>
+.lv{display:flex;gap:8px;flex-wrap:wrap;margin-bottom:14px}
+.lv button{background:var(--card);border:2px solid var(--line);color:var(--ink)}
+.lv button.on{background:var(--ink);color:var(--bg)}
+.q{border:2px solid var(--line);border-radius:16px;padding:16px;margin-bottom:14px}
+.q h3{font-size:20px}
+.opts{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,200px),1fr));gap:10px}
+.opt{background:var(--bg);border:2px solid var(--line);color:var(--ink);text-align:left;padding:10px;font-weight:700}
+.opt .strip{height:40px;margin-bottom:6px;pointer-events:none}
+.opt.right{border-color:var(--green);background:var(--greenS)}.opt.wrong{border-color:var(--red);background:var(--pinkS)}
+.opt:disabled{cursor:default}
+.fill{display:flex;flex-wrap:wrap;align-items:center;gap:12px;font-size:28px}
+.fill input{width:64px;text-align:center}
+.hint{margin-top:10px}.hint .strip{height:36px;margin:6px 0}
+.score{font-weight:800;color:var(--green)}
+</style>
+<section class="panel card" data-t="Ayo Berlatih">
+ <h2>Ayo berlatih</h2>
+ <p>Kerjakan dari Level 1 sampai Level 3. Skor: <span class="score" id="skor"></span></p>
+ <div class="lv" id="lvTabs"><button data-l="1" class="on">Level 1 · Kenali gambar</button><button data-l="2">Level 2 · Lengkapi angka</button><button data-l="3">Level 3 · Soal cerita</button></div>
+ <div id="lv1"></div><div id="lv2" hidden></div><div id="lv3" hidden></div>
+</section>
+
+<style>
+.timer{font:800 clamp(40px,8vw,64px)/1 "Baloo 2",sans-serif;color:var(--pink)}
+.chal{display:flex;flex-wrap:wrap;align-items:center;gap:16px}
+.chal .frac input{width:70px;text-align:center}
+</style>
+<section class="panel card" data-t="Tantangan">
+ <h2>Tantangan 60 detik</h2>
+ <p>Temukan sebanyak mungkin pecahan yang senilai dengan <span class="frac" style="font-size:24px"><span class="n">2</span><span class="d">3</span></span> sebelum waktu habis.</p>
+ <div class="chal">
+  <div class="timer" id="tm">60</div>
+  <span class="frac" style="font-size:24px"><span class="n"><input id="cN" inputmode="numeric" aria-label="pembilang" disabled></span><span class="d"><input id="cD" inputmode="numeric" aria-label="penyebut" disabled></span></span>
+  <button class="btn" id="cGo">Mulai</button><button class="btnG" id="cCek" disabled>Kirim</button>
+ </div>
+ <div class="fb" id="fbC"></div>
+ <div class="lbl">Temuanmu (<span id="cCount">0</span>)</div>
+ <div class="found" id="cFound"><span class="empty">Belum ada.</span></div>
+</section>
+
+<style>
+.sum{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,180px),1fr));gap:12px;margin:12px 0}
+.sum div{background:var(--bg);border:2px solid var(--line);border-radius:14px;padding:12px}
+.sum b{display:block;font:800 34px/1.1 "Baloo 2",sans-serif;color:var(--green)}
+.key{background:var(--greenS);border-radius:14px;padding:14px 16px;margin:14px 0}
+textarea{width:100%;min-height:90px}
+</style>
+<section class="panel card" data-t="Refleksi">
+ <h2>Refleksi</h2>
+ <div class="sum" id="sum"></div>
+ <div class="key"><b>Ingat!</b> Pecahan senilai adalah pecahan yang nilainya sama walaupun angkanya berbeda, misalnya <span class="frac"><span class="n">1</span><span class="d">2</span></span> = <span class="frac"><span class="n">2</span><span class="d">4</span></span> = <span class="frac"><span class="n">4</span><span class="d">8</span></span>. Caranya: kalikan atau bagi pembilang dan penyebut dengan bilangan yang <b>sama</b> (bukan dijumlah atau dikurang).</div>
+ <p><b>Bagaimana pemahamanmu hari ini?</b></p>
+ <div class="choice" id="rasa"><button class="btn2">Sudah paham</button><button class="btn2">Masih ragu</button><button class="btn2">Belum paham</button></div>
+ <p><label for="cat"><b>Tuliskan satu hal yang kamu pelajari hari ini:</b></label></p>
+ <textarea id="cat"></textarea>
+ <div class="ctrl"><input id="nama" placeholder="Nama kamu" aria-label="Nama"><button class="btn" id="salin">Salin rangkuman</button></div>
+ <div class="fb" id="fbSalin"></div>
+</section>
+
+<style>
+.nav2{display:flex;justify-content:space-between;gap:10px;margin:4px 0 30px}
+footer{background:var(--ink);color:var(--bg);padding:22px 0;font-size:15px}
+footer b{font-family:"Baloo 2",sans-serif;font-size:18px}
+</style>
+<div class="nav2"><button class="btn2" id="prev">← Sebelumnya</button><button class="btn" id="next">Berikutnya →</button></div>
+</main>
+<footer><div class="wrap"><b>Pengembang:</b> Muhammad Nasir - BPMP Provinsi NTT - 2026<br>Media pembelajaran Pecahan Senilai · Matematika SD Kelas IV</div></footer>
+
+<script>
+{
+const $=s=>document.querySelector(s), $$=s=>[...document.querySelectorAll(s)];
+const F=(n,d)=>`<span class="frac"><span class="n">${n}</span><span class="d">${d}</span></span>`;
+const strip=(n,k,cls='')=>`<div class="strip ${cls}">${Array.from({length:n},(_,i)=>`<i class="${i<k?'on':''}"></i>`).join('')}</div>`;
+const fb=(el,ok,msg)=>{el.className='fb '+(ok?'ok':'no');el.innerHTML=msg};
+
+/* navigasi langkah */
+const panels=$$('.panel'); let cur=0; const seen=new Set([0]);
+$('#nav').innerHTML=panels.map((p,i)=>`<button data-i="${i}">${i+1}. ${p.dataset.t}</button>`).join('');
+function go(i){cur=Math.max(0,Math.min(panels.length-1,i));seen.add(cur);
+ panels.forEach((p,j)=>p.hidden=j!==cur);
+ $$('#nav button').forEach((b,j)=>{b.classList.toggle('on',j===cur);b.classList.toggle('done',seen.has(j)&&j!==cur)});
+ $('#prog').style.width=((cur+1)/panels.length*100)+'%';
+ $('#prev').disabled=cur===0;$('#next').textContent=cur===panels.length-1?'Selesai':'Berikutnya →';
+ if(cur===panels.length-1)summary();
+ $$('#nav button')[cur].scrollIntoView({block:'nearest',inline:'center'});
+}
+$('#nav').onclick=e=>{const b=e.target.closest('button');if(b){go(+b.dataset.i);window.scrollTo({top:0})}};
+$('#prev').onclick=()=>{go(cur-1);window.scrollTo({top:0})};
+$('#next').onclick=()=>{go(cur+1);window.scrollTo({top:0})};
+document.addEventListener('keydown',e=>{if(e.target.matches('input,textarea'))return;if(e.key==='ArrowRight')go(cur+1);if(e.key==='ArrowLeft')go(cur-1)});
+
+/* 1. pemantik */
+const cake=(n,k)=>Array.from({length:n},(_,i)=>`<i class="${i<k?'on':''}"></i>`).join('');
+$('#cakeA').innerHTML=cake(2,1);$('#cakeB').innerHTML=cake(4,2);
+$('#tebak').onclick=e=>{const b=e.target.closest('button');if(!b)return;$$('#tebak button').forEach(x=>x.classList.toggle('sel',x===b));
+ const v=+b.dataset.v;
+ fb($('#fbTebak'),v===2,v===2?`Tebakanmu benar! Lihat gambarnya: bagian yang diambil sama panjang. Jadi ${F(1,2)} = ${F(2,4)}. Pecahan seperti ini disebut <b>pecahan senilai</b>. Ayo buktikan di langkah berikutnya.`
+  :`Hmm, coba perhatikan gambar kue. Apakah bagian yang berwarna terang sama panjang? Ternyata ${F(1,2)} dan ${F(2,4)} <b>sama banyak</b>. Angka yang lebih besar belum tentu berarti nilainya lebih besar. Ayo buktikan di langkah berikutnya.`)};
+
+/* 2. jelajahi */
+const targets=[[1,2],[1,3],[2,3],[3,4]]; let ti=0, parts=4, shade=[]; const found={};
+function renderJ(){const [a,b]=targets[ti];
+ $('#tgts').innerHTML=targets.map((t,i)=>`<button class="${i===ti?'on':''}" data-i="${i}" aria-label="Target ${t[0]} per ${t[1]}">${F(t[0],t[1])}</button>`).join('');
+ $('#tStrip').innerHTML=strip(b,a).replace(/^<div[^>]*>|<\/div>$/g,'');
+ $('#mStrip').innerHTML=Array.from({length:parts},(_,i)=>`<i class="${shade[i]?'on':''}" data-i="${i}" tabindex="0" role="button" aria-pressed="${!!shade[i]}"></i>`).join('');
+ $('#parts').textContent=parts; $('#myFrac').innerHTML=F(shade.filter(Boolean).length,parts);
+ const f=found[ti]||[]; $('#found').innerHTML=f.length?[F(a,b),...f.map(x=>F(x[0],x[1]))].map(h=>`<span class="pill">${h}</span>`).join(' = '):'<span class="empty">Belum ada. Coba ubah banyak potongan.</span>';
+}
+$('#tgts').onclick=e=>{const b=e.target.closest('button');if(!b)return;ti=+b.dataset.i;shade=[];$('#fbJel').className='fb';renderJ()};
+const tog=e=>{const c=e.target.closest('i');if(!c)return;shade[+c.dataset.i]=!shade[+c.dataset.i];renderJ()};
+$('#mStrip').onclick=tog;$('#mStrip').onkeydown=e=>{if(e.key==='Enter'||e.key===' '){e.preventDefault();tog(e)}};
+$('#minus').onclick=()=>{if(parts>1){parts--;shade=[];renderJ()}};
+$('#plus').onclick=()=>{if(parts<12){parts++;shade=[];renderJ()}};
+$('#hapus').onclick=()=>{shade=[];renderJ()};
+$('#cek').onclick=()=>{const [a,b]=targets[ti],k=shade.filter(Boolean).length;
+ if(!k)return fb($('#fbJel'),false,'Warnai dulu beberapa potongan.');
+ if(k*b===a*parts){ if(k===a&&parts===b)return fb($('#fbJel'),false,`Itu pecahan targetnya sendiri. Coba dengan banyak potongan yang berbeda!`);
+  found[ti]=found[ti]||[]; const dup=found[ti].some(x=>x[1]===parts); if(!dup)found[ti].push([k,parts]); found[ti].sort((x,y)=>x[1]-y[1]);
+  fb($('#fbJel'),true,`Hebat! ${F(k,parts)} sama panjang dengan ${F(a,b)}. Jadi ${F(a,b)} = ${F(k,parts)}. ${dup?'Kamu sudah menemukan ini.':'Coba cari yang lain!'}`); renderJ();}
+ else if(parts*a%b!==0) fb($('#fbJel'),false,`Dengan ${parts} potongan, tidak bisa tepat sama panjang dengan ${F(a,b)}. Coba banyak potongan lain, misalnya kelipatan ${b}.`);
+ else fb($('#fbJel'),false,`Bagian yang kamu warnai ${k*b>a*parts?'lebih panjang':'lebih pendek'} dari target. Coba ${k*b>a*parts?'kurangi':'tambah'} warnanya.`);
+};
+renderJ();
+
+/* 3. pola */
+const bases=[[1,2],[2,3],[3,4],[2,5]]; let bi=0;
+function renderP(){const [a,b]=bases[bi],k=+$('#kR').value; $('#kV').textContent=k;
+ $('#pBase').innerHTML=bases.map((t,i)=>`<button class="${i===bi?'on':''}" data-i="${i}">${F(t[0],t[1])}</button>`).join('');
+ $('#pSplit').innerHTML=Array.from({length:b*k},(_,i)=>`<i class="${i<a*k?'on':''} ${(i+1)%k===0?'edge':''}"></i>`).join('');
+ $('#pEq').innerHTML=`${F(a,b)}<span class="op">=</span>${F(`${a} <span class="k">× ${k}</span>`,`${b} <span class="k">× ${k}</span>`)}<span class="op">=</span>${F(a*k,b*k)}`;
+}
+$('#pBase').onclick=e=>{const b=e.target.closest('button');if(!b)return;bi=+b.dataset.i;renderP()};
+$('#kR').oninput=renderP; renderP();
+$('#ruleQ').onclick=e=>{const b=e.target.closest('button');if(!b)return;$$('#ruleQ button').forEach(x=>x.classList.toggle('sel',x===b));
+ fb($('#fbRule'),b.dataset.v==='1',b.dataset.v==='1'?'Tepat! Pembilang dan penyebut dikali atau dibagi dengan bilangan yang <b>sama</b>.':'Belum tepat. Lihat lagi persamaan di atas: angka pengali pada pembilang dan penyebut selalu bagaimana?')};
+$('#sCek').onclick=()=>{const ok=+$('#sN').value===3&&+$('#sD').value===4;
+ fb($('#fbS'),ok,ok?`Benar! ${F(6,8)} = ${F(3,4)}. Membagi pembilang dan penyebut dengan bilangan yang sama disebut <b>menyederhanakan</b> pecahan.`:'Belum tepat. Hitung 6 : 2 dan 8 : 2.')};
+
+/* 4. latihan */
+const sc={1:new Map(),2:new Map(),3:new Map()};
+const L1=[{t:[1,2],o:[[2,4],[1,3],[3,4]],a:0},{t:[2,3],o:[[3,6],[4,6],[2,6]],a:1},{t:[3,4],o:[[3,8],[4,6],[6,8]],a:2}];
+const L2=[[1,2,'x',6,3],[3,4,'x',8,6],[2,5,4,'x',10],[6,9,'x',3,2],[8,12,2,'x',3]];
+const L3=[
+ {q:'Ibu memotong kue lapis menjadi 8 potong sama besar. Dodi makan 4 potong. Maria berkata, "Dodi makan setengah kue." Benarkah pendapat Maria?',o:['Benar, karena 4/8 senilai dengan 1/2','Salah, karena 4/8 lebih besar dari 1/2','Salah, karena 4/8 lebih kecil dari 1/2'],a:0,e:'4/8 = (4 : 4)/(8 : 4) = 1/2. Jadi pendapat Maria benar.'},
+ {q:'Beni menulis 2/3 = 3/4 karena pembilang dan penyebut sama-sama ditambah 1. Di mana kesalahan Beni?',o:['Jawaban Beni sudah benar','Seharusnya dikali dengan bilangan yang sama, bukan ditambah','Seharusnya dikurang 1'],a:1,e:'Pecahan senilai didapat dengan mengalikan atau membagi, misalnya 2/3 = 4/6. Menambah 1 mengubah nilai pecahan.'},
+ {q:'Pak Yosef menanami 3/4 bagian kebunnya dengan jagung. Kebun itu dibagi menjadi 12 petak sama besar. Berapa petak yang ditanami jagung?',o:['3 petak','6 petak','9 petak','12 petak'],a:2,e:'3/4 = (3 × 3)/(4 × 3) = 9/12. Jadi 9 petak ditanami jagung.'},
+ {q:'Pecahan manakah yang BUKAN senilai dengan 2/5?',o:['4/10','6/15','4/7','8/20'],a:2,e:'4/10, 6/15, dan 8/20 didapat dengan mengalikan 2/5. Sedangkan 4/7 didapat dengan menambah 2, jadi tidak senilai.'}];
+const fr=s=>s.replace(/(\d+)\/(\d+)/g,(m,n,d)=>F(n,d));
+function skor(){const t=[1,2,3].reduce((s,l)=>s+[...sc[l].values()].filter(Boolean).length,0);$('#skor').textContent=`${t} dari ${L1.length+L2.length+L3.length}`}
+$('#lv1').innerHTML=L1.map((q,i)=>`<div class="q" data-i="${i}"><h3>Soal ${i+1}. Gambar mana yang senilai dengan ${F(...q.t)}?</h3>${strip(q.t[1],q.t[0],'t')}<div class="opts" style="margin-top:12px">${q.o.map((o,j)=>`<button class="opt" data-j="${j}">${strip(o[1],o[0])}<span class="cap">Pilihan ${'ABC'[j]}</span></button>`).join('')}</div><div class="fb"></div></div>`).join('');
+$('#lv1').onclick=e=>{const b=e.target.closest('.opt');if(!b)return;const box=b.closest('.q'),q=L1[+box.dataset.i],j=+b.dataset.j;if(sc[1].has(+box.dataset.i))return;
+ sc[1].set(+box.dataset.i,j===q.a);box.querySelectorAll('.opt').forEach((x,k)=>{x.disabled=true;x.querySelector('.cap').innerHTML=`Pilihan ${'ABC'[k]}: ${F(...q.o[k])}`;if(k===q.a)x.classList.add('right');else if(k===j)x.classList.add('wrong')});
+ fb(box.querySelector('.fb'),j===q.a,j===q.a?`Benar! ${F(...q.t)} = ${F(...q.o[q.a])}.`:`Belum tepat. Yang senilai adalah ${F(...q.o[q.a])}, karena bagian berwarnanya sama panjang dengan ${F(...q.t)}.`);skor()};
+const inp=(v,i)=>v==='x'?`<input inputmode="numeric" aria-label="isian soal ${i+1}">`:v;
+$('#lv2').innerHTML=L2.map((q,i)=>`<div class="q" data-i="${i}"><h3>Soal ${i+1}. Lengkapi pecahan senilai berikut.</h3><div class="fill">${F(q[0],q[1])} = ${F(inp(q[2],i),inp(q[3],i))}<button class="btnG">Cek</button><button class="btn2 hb">Petunjuk</button></div><div class="hint" hidden></div><div class="fb"></div></div>`).join('');
+$('#lv2').onclick=e=>{const box=e.target.closest('.q');if(!box)return;const i=+box.dataset.i,q=L2[i];
+ const n=q[2]==='x'?q[4]:q[2],d=q[3]==='x'?q[4]:q[3];
+ if(e.target.classList.contains('hb')){const h=box.querySelector('.hint');h.hidden=!h.hidden;h.innerHTML=q[3]==='x'?`Perhatikan pembilangnya: ${q[0]} menjadi ${q[2]}. ${q[2]>q[0]?`${q[0]} dikali ${q[2]/q[0]}`:`${q[0]} dibagi ${q[0]/q[2]}`}. Lakukan hal yang sama pada penyebut ${q[1]}.`:`Bandingkan panjangnya:${strip(q[1],q[0],'t')}${strip(d,0)}Pecahan kedua punya ${d} potongan. Berapa potongan yang harus diwarnai supaya sama panjang? Ingat: ${d>q[1]?`${q[1]} × ${d/q[1]} = ${d}`:`${q[1]} : ${q[1]/d} = ${d}`}.`;return}
+ if(!e.target.matches('.btnG'))return;const v=+box.querySelector('input').value,ok=v===q[4];
+ if(!sc[2].has(i))sc[2].set(i,ok);
+ fb(box.querySelector('.fb'),ok,ok?`Benar! ${F(q[0],q[1])} = ${F(n,d)}.`:'Belum tepat. Cari dulu bilangan pengali atau pembaginya, lalu pakai untuk pembilang dan penyebut. Buka Petunjuk jika perlu.');
+ if(ok){box.querySelector('input').disabled=true;e.target.disabled=true}skor()};
+$('#lv3').innerHTML=L3.map((q,i)=>`<div class="q" data-i="${i}"><h3>Soal ${i+1}. ${fr(q.q)}</h3><div class="opts">${q.o.map((o,j)=>`<button class="opt" data-j="${j}">${'ABCD'[j]}. ${fr(o)}</button>`).join('')}</div><div class="fb"></div></div>`).join('');
+$('#lv3').onclick=e=>{const b=e.target.closest('.opt');if(!b)return;const box=b.closest('.q'),i=+box.dataset.i,q=L3[i],j=+b.dataset.j;if(sc[3].has(i))return;
+ sc[3].set(i,j===q.a);box.querySelectorAll('.opt').forEach((x,k)=>{x.disabled=true;if(k===q.a)x.classList.add('right');else if(k===j)x.classList.add('wrong')});
+ fb(box.querySelector('.fb'),j===q.a,(j===q.a?'Benar! ':'Belum tepat. ')+fr(q.e));skor()};
+$('#lvTabs').onclick=e=>{const b=e.target.closest('button');if(!b)return;$$('#lvTabs button').forEach(x=>x.classList.toggle('on',x===b));[1,2,3].forEach(l=>$('#lv'+l).hidden=+b.dataset.l!==l)};
+skor();
+
+/* 5. tantangan */
+let cf=[],tm=null,left=60;
+function cRender(){$('#cCount').textContent=cf.length;$('#cFound').innerHTML=cf.length?cf.map(x=>`<span class="pill">${F(x[0],x[1])}</span>`).join(''):'<span class="empty">Belum ada.</span>'}
+$('#cGo').onclick=()=>{cf=[];left=60;cRender();$('#tm').textContent=left;['#cN','#cD','#cCek'].forEach(s=>$(s).disabled=false);$('#cGo').disabled=true;$('#fbC').className='fb';$('#cN').focus();
+ clearInterval(tm);tm=setInterval(()=>{left--;$('#tm').textContent=left;if(left<=0){clearInterval(tm);['#cN','#cD','#cCek'].forEach(s=>$(s).disabled=true);$('#cGo').disabled=false;$('#cGo').textContent='Ulangi';
+  fb($('#fbC'),true,`Waktu habis! Kamu menemukan <b>${cf.length}</b> pecahan senilai dengan ${F(2,3)}.`)}},1000)};
+const cSend=()=>{const n=+$('#cN').value,d=+$('#cD').value;if(!n||!d)return;
+ if(n*3===d*2&&!(n===2&&d===3)){if(cf.some(x=>x[1]===d))fb($('#fbC'),false,'Pecahan itu sudah kamu temukan.');else{cf.push([n,d]);cf.sort((x,y)=>x[1]-y[1]);fb($('#fbC'),true,`${F(n,d)} senilai dengan ${F(2,3)}!`)}}
+ else fb($('#fbC'),false,`${F(n,d)} belum senilai dengan ${F(2,3)}. Kalikan 2 dan 3 dengan bilangan yang sama.`);
+ $('#cN').value='';$('#cD').value='';$('#cN').focus();cRender()};
+$('#cCek').onclick=cSend;$('#cD').onkeydown=e=>{if(e.key==='Enter')cSend()};$('#cN').onkeydown=e=>{if(e.key==='Enter')$('#cD').focus()};
+
+/* 6. refleksi */
+let rasa='';
+const cnt=l=>[...sc[l].values()].filter(Boolean).length;
+function summary(){$('#sum').innerHTML=[['Level 1 · Kenali gambar',`${cnt(1)}/${L1.length}`],['Level 2 · Lengkapi angka',`${cnt(2)}/${L2.length}`],['Level 3 · Soal cerita',`${cnt(3)}/${L3.length}`],['Tantangan 60 detik',`${cf.length} temuan`]].map(x=>`<div>${x[0]}<b>${x[1]}</b></div>`).join('')}
+$('#rasa').onclick=e=>{const b=e.target.closest('button');if(!b)return;rasa=b.textContent;$$('#rasa button').forEach(x=>x.classList.toggle('sel',x===b))};
+$('#salin').onclick=async()=>{const nm=$('#nama').value.trim();
+ const t=`Rangkuman Belajar Pecahan Senilai\nNama: ${nm||'-'}\nLevel 1: ${cnt(1)}/${L1.length}\nLevel 2: ${cnt(2)}/${L2.length}\nLevel 3: ${cnt(3)}/${L3.length}\nTantangan: ${cf.length} pecahan senilai dengan 2/3\nPemahaman: ${rasa||'-'}\nYang dipelajari: ${$('#cat').value.trim()||'-'}`;
+ try{await navigator.clipboard.writeText(t);fb($('#fbSalin'),true,'Rangkuman tersalin. Tempelkan ke pesan untuk dikirim ke guru.')}catch(err){fb($('#fbSalin'),false,'Gagal menyalin otomatis. Silakan tangkap layar halaman ini.')}};
+
+go(0);
+}
+</script>
+</body>
+</html>
